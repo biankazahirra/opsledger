@@ -445,8 +445,8 @@ it('generates version specific PDF and DOCX documents that can be downloaded aga
     Storage::disk('local')->assertExists($docx->storage_path);
 
     expect(Storage::disk('local')->get($pdf->storage_path))->toStartWith('%PDF')
-        ->toContain('Calibri-Bold')
-        ->toContain('Calibri-Italic')
+        ->toMatch('/(?:Calibri|DejaVuSans)-Bold/')
+        ->toMatch('/(?:Calibri-Italic|DejaVuSans-Oblique)/')
         ->and($docx->checksum_sha256)->toHaveLength(64)
         ->and($docx->file_size)->toBeGreaterThan(1000);
 

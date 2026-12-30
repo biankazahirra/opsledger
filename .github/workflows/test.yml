@@ -40,3 +40,20 @@ jobs:
           export ADMIN_INITIAL_PASSWORD="$(openssl rand -hex 24)"
           php artisan migrate --seed --force
           php artisan db:seed --class=DemoDataSeeder
+      - name: Capture demo screens
+        continue-on-error: true
+        run: |
+          export ADMIN_INITIAL_PASSWORD="$(openssl rand -hex 24)"
+          php artisan migrate:fresh --seed --force
+          php artisan db:seed --class=DemoDataSeeder
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install chromium
+          php artisan serve --host=127.0.0.1 --port=8000 > /tmp/opsledger-server.log 2>&1 &
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8000/login > /dev/null && break; sleep 1; done
+          node scripts/capture-demo.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: demo-screenshots
+          path: demo-screenshots/
+          if-no-files-found: ignore

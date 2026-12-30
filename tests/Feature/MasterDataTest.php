@@ -180,7 +180,7 @@ it('filters vendor list by search and status', function () {
         ->assertDontSee('Vendor Demo F');
 
     $this->actingAs($this->user)
-        ->get(route('master.vendors.index', ['q' => 'Alpha']))
+        ->get(route('master.vendors.index', ['q' => 'Demo F']))
         ->assertOk()
         ->assertSee('Vendor Demo F')
         ->assertDontSee('Vendor Demo G');
