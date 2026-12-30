@@ -4,6 +4,16 @@
 
 OpsLedger is a full-stack personal portfolio project built to reduce repetitive administrative work: create structured records, reuse contract data, generate document drafts, and keep related documents organized. The application retains the real workflow architecture and Indonesian-language interface, with fictional sample data and neutral document templates for public demonstration.
 
+## Application preview
+
+Screenshots captured from the running application with fictional demo records.
+
+| Dashboard | Purchase requisitions |
+| --- | --- |
+| ![Dashboard](docs/screenshots/dashboard.jpg) | ![Purchase requisitions](docs/screenshots/purchase-requests.jpg) |
+| **Contract detail** | **Work acceptance report** |
+| ![Contract detail](docs/screenshots/contract.jpg) | ![LHSTP detail](docs/screenshots/lhstp.jpg) |
+
 ## What it does
 
 - **Dashboard:** filterable overview of document activity, contracts, and payment status.
@@ -59,7 +69,7 @@ Open http://127.0.0.1:8000 and sign in as `admin` using the password you set. On
 php artisan test
 ```
 
-The tests use an isolated in-memory SQLite database. The application also includes scheduled contract-status updates and recycle-bin maintenance; run `php artisan schedule:work` during local development if you want to exercise those tasks.
+The tests use an isolated in-memory SQLite database. The public edition passed 195 tests (1,029 assertions), including authentication, calculations, document generation, versioning, and record lifecycles. [View the verified run](https://github.com/biankazahirra/opsledger/actions/runs/52656767121). The application also includes scheduled contract-status updates and recycle-bin maintenance; run `php artisan schedule:work` during local development if you want to exercise those tasks.
 
 ## Public edition and limitations
 
