@@ -1,0 +1,231 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-primary: #2563eb;
+    --color-primary-hover: #1d4ed8;
+    --color-app: #f8fafc;
+    --color-surface: #ffffff;
+    --color-line: #e2e8f0;
+    --color-ink: #0f172a;
+    --color-muted: #566781;
+    --color-success: #15803d;
+    --color-warning: #b45309;
+    --color-danger: #b91c1c;
+
+    --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@layer base {
+    :focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
+
+@layer components {
+    .input {
+        @apply h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm text-ink transition-colors duration-150 placeholder:text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20;
+    }
+
+    textarea.input {
+        height: auto;
+        min-height: 5rem;
+        padding-block: 0.625rem;
+        resize: vertical;
+    }
+
+    .input-error {
+        @apply border-danger focus:border-danger focus:ring-danger/20;
+    }
+
+    .input-select {
+        @apply pr-8;
+    }
+
+    .btn {
+        @apply inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.98];
+    }
+
+    .btn-primary {
+        @apply bg-primary text-white hover:bg-primary-hover;
+    }
+
+    .btn-secondary {
+        @apply border border-line bg-surface text-ink hover:bg-app;
+    }
+
+    .table-cell {
+        @apply px-4 py-3 align-middle;
+    }
+
+    .table-head {
+        @apply px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-muted;
+    }
+
+    .record-table-shell {
+        container: record-list / inline-size;
+    }
+
+    .record-table {
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    .record-table th,
+    .record-table td {
+        padding-inline: 0.75rem;
+        overflow-wrap: anywhere;
+    }
+
+    .record-table th {
+        vertical-align: bottom;
+    }
+
+    .record-table td[data-label] {
+        padding-block: 0.75rem;
+        vertical-align: top;
+    }
+
+    .record-table-value {
+        text-align: right;
+    }
+
+    @container record-list (width >= 60rem) {
+        .pr-table th,
+        .pr-table td[data-label] {
+            padding-inline: clamp(0.375rem, 0.75cqi, 0.625rem);
+            overflow-wrap: break-word;
+            vertical-align: middle;
+        }
+
+        .pr-table th {
+            white-space: nowrap;
+        }
+
+        .pr-table td[data-label="Perihal"] {
+            min-width: 8rem;
+        }
+    }
+}
+
+@utility stacked-records {
+    &,
+    & tbody,
+    & tr,
+    & td {
+        display: block;
+    }
+
+    & colgroup {
+        display: none;
+    }
+
+    & thead {
+        @apply sr-only;
+    }
+
+    & tbody tr {
+        padding-block: 0.5rem;
+    }
+
+    & td[data-label] {
+        display: grid;
+        white-space: normal;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+        align-items: start;
+        gap: 0.75rem;
+        padding-block: 0.375rem;
+        text-align: left;
+    }
+
+    & td[data-label]::before {
+        content: attr(data-label);
+        color: var(--color-muted);
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+}
+
+/* Keep display and whitespace overrides in the same layer as Tailwind utilities. */
+@layer utilities {
+    @container record-list (width < 44rem) {
+        .record-table {
+            @apply stacked-records;
+        }
+    }
+
+    /* The PR list needs extra room for its ten columns. */
+    @container record-list (44rem <= width < 60rem) {
+        .pr-table {
+            @apply stacked-records;
+        }
+    }
+}
+
+@layer components {
+    .nav-link {
+        @apply flex min-h-10 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-muted transition-colors hover:bg-app hover:text-ink;
+    }
+
+    .nav-link[aria-current] {
+        @apply bg-blue-50 font-semibold text-primary-hover;
+    }
+
+    .input:not(.input-error, [aria-invalid="true"]):not(:focus),
+    .btn-secondary {
+        @apply border-slate-300;
+    }
+
+    .input[aria-invalid="true"] {
+        @apply border-danger;
+    }
+
+    .btn-primary {
+        @apply shadow-sm shadow-blue-900/10;
+    }
+
+    .btn-secondary:hover {
+        @apply border-blue-300 bg-blue-50 text-primary-hover;
+    }
+
+    .btn:disabled {
+        @apply cursor-not-allowed opacity-60;
+    }
+
+    .input {
+        min-width: 0;
+    }
+
+    @media (max-width: 40rem) {
+        .input, .btn, .nav-link {
+            min-height: 2.75rem;
+        }
+
+        .input {
+            font-size: 1rem;
+        }
+    }
+
+    .table-cell {
+        font-variant-numeric: tabular-nums;
+    }
+
+    tbody tr:focus-within {
+        @apply bg-blue-50;
+    }
+}
